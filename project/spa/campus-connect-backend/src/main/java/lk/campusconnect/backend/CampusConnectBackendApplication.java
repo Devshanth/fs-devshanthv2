@@ -1,0 +1,1 @@
+package lk.campusconnect.backend; import org.springframework.boot.SpringApplication; import org.springframework.boot.autoconfigure.SpringBootApplication; @SpringBootApplication public class CampusConnectBackendApplication{public static void main(String[]a){SpringApplication.run(CampusConnectBackendApplication.class,a);}}
