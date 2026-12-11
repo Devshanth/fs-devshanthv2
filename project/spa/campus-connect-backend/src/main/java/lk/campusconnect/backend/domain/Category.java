@@ -1,0 +1,3 @@
+package lk.campusconnect.backend.domain;
+import jakarta.persistence.*; import java.util.*;
+@Entity public class Category {@Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(nullable=false,unique=true) private String name; @ManyToMany(mappedBy="categories") private Set<Event> events=new HashSet<>(); public Long getId(){return id;} public String getName(){return name;} public void setName(String v){name=v;} }
