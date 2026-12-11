@@ -1,0 +1,1 @@
+package lk.campusconnect.traditional.repository; import lk.campusconnect.traditional.domain.Venue; import org.springframework.data.jpa.repository.JpaRepository; public interface VenueRepository extends JpaRepository<Venue,Long>{}
