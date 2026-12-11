@@ -1,0 +1,10 @@
+package lk.campusconnect.backend.api;
+import lk.campusconnect.backend.domain.*;import lk.campusconnect.backend.repository.*;import org.springframework.web.bind.annotation.*;import org.springframework.security.access.prepost.PreAuthorize;import java.time.LocalDateTime;import java.util.*;
+@RestController @RequestMapping("/api") @CrossOrigin(origins="http://localhost:5173") public class EventApiController{
+private final EventRepository events;private final ClubRepository clubs;private final VenueRepository venues;private final RegistrationRepository regs;
+public EventApiController(EventRepository e,ClubRepository c,VenueRepository v,RegistrationRepository r){events=e;clubs=c;venues=v;regs=r;}
+@GetMapping("/events") public List<Event> events(){return events.findAll();}@GetMapping("/clubs") public List<Club> clubs(){return clubs.findAll();}
+@PostMapping("/events") @PreAuthorize("hasAnyRole('ADMIN','ORGANIZER')") public Event create(@RequestBody EventInput x){Event e=new Event();e.setTitle(x.title());e.setDescription(x.description());e.setStartsAt(x.startsAt());e.setEndsAt(x.endsAt());e.setCapacity(x.capacity());e.setClub(clubs.findById(x.clubId()).orElseThrow());e.setVenue(venues.findById(x.venueId()).orElseThrow());return events.save(e);}
+@PostMapping("/registrations") @PreAuthorize("hasAnyRole('ADMIN','ORGANIZER','STUDENT')") public Registration register(@RequestBody RegistrationInput x){Registration r=new Registration();r.setEvent(events.findById(x.eventId()).orElseThrow());r.setStudentName(x.studentName());r.setStudentEmail(x.studentEmail());return regs.save(r);}
+public record EventInput(String title,String description,LocalDateTime startsAt,LocalDateTime endsAt,Integer capacity,Long clubId,Long venueId){} public record RegistrationInput(Long eventId,String studentName,String studentEmail){}
+}
