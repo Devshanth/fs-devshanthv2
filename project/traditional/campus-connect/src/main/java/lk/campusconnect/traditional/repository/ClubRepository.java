@@ -1,0 +1,1 @@
+package lk.campusconnect.traditional.repository; import lk.campusconnect.traditional.domain.Club; import org.springframework.data.jpa.repository.JpaRepository; public interface ClubRepository extends JpaRepository<Club,Long>{}
