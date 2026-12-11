@@ -1,0 +1,3 @@
+package lk.campusconnect.traditional.domain;
+import jakarta.persistence.*; import java.util.*;
+@Entity public class Venue {@Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @Column(nullable=false,unique=true) private String name; private String building; private Integer capacity; @OneToMany(mappedBy="venue") private List<Event> events=new ArrayList<>(); public Long getId(){return id;} public String getName(){return name;} public void setName(String v){name=v;} public String getBuilding(){return building;} public void setBuilding(String v){building=v;} public Integer getCapacity(){return capacity;} public void setCapacity(Integer v){capacity=v;} }
