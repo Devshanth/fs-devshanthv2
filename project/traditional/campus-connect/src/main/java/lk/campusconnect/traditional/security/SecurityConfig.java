@@ -1,0 +1,7 @@
+package lk.campusconnect.traditional.security;
+import org.springframework.context.annotation.*; import org.springframework.security.config.annotation.web.builders.HttpSecurity; import org.springframework.security.core.userdetails.*; import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder; import org.springframework.security.crypto.password.PasswordEncoder; import org.springframework.security.provisioning.InMemoryUserDetailsManager; import org.springframework.security.web.SecurityFilterChain;
+@Configuration public class SecurityConfig {
+@Bean PasswordEncoder passwordEncoder(){return new BCryptPasswordEncoder();}
+@Bean UserDetailsService users(PasswordEncoder p){return new InMemoryUserDetailsManager(User.withUsername("admin").password(p.encode("Admin123!")).roles("ADMIN").build(),User.withUsername("organizer").password(p.encode("Organizer123!")).roles("ORGANIZER").build(),User.withUsername("student").password(p.encode("Student123!")).roles("STUDENT").build());}
+@Bean SecurityFilterChain security(HttpSecurity h)throws Exception{return h.authorizeHttpRequests(a->a.requestMatchers("/","/login","/h2-console/**").permitAll().requestMatchers("/admin/**").hasRole("ADMIN").requestMatchers("/organizer/**").hasAnyRole("ADMIN","ORGANIZER").anyRequest().authenticated()).formLogin(f->f.loginPage("/login").defaultSuccessUrl("/",true).permitAll()).logout(l->l.logoutSuccessUrl("/login?logout")).headers(x->x.frameOptions(y->y.sameOrigin())).build();}
+}
