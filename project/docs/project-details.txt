@@ -1,0 +1,14 @@
+PROJECT: CampusConnect
+PURPOSE: University event and club management system.
+
+ARCHITECTURE A — TRADITIONAL
+Spring Boot MVC, Spring Data JPA, Thymeleaf, Tailwind CSS, Spring Security form login and H2 in-memory database.
+
+ARCHITECTURE B — SINGLE PAGE APPLICATION
+React + Tailwind frontend; Spring Boot + JPA REST backend; Spring Authorization Server; Spring Cloud API Gateway; OAuth2/OIDC Authorization Code with PKCE; JWT resource server; H2 in-memory database.
+
+DOMAIN MODEL
+Club, Event, Venue, Registration and Category. Club has many Events; Venue has many Events; Event has many Registrations; Event and Category have a many-to-many relationship.
+
+ROLES
+ADMIN, ORGANIZER and STUDENT. Development demo accounts are documented in the root README.
