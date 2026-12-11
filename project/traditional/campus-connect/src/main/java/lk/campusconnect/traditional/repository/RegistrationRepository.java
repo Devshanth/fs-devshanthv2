@@ -1,0 +1,1 @@
+package lk.campusconnect.traditional.repository; import lk.campusconnect.traditional.domain.Registration; import org.springframework.data.jpa.repository.JpaRepository; public interface RegistrationRepository extends JpaRepository<Registration,Long>{}
